@@ -3,11 +3,8 @@ package br.senac.sp.livraria.service;
 import br.senac.sp.livraria.model.Livro;
 import br.senac.sp.livraria.repository.LivroRepository;
 import org.springframework.stereotype.Service;
-
-
 import java.util.List;
 import java.util.Optional;
-
 
 @Service
 
@@ -36,7 +33,7 @@ public class LivroService {
         return livroRepository.findById(id);
     }
 
-    public boolean excluir(int id) {
+    public boolean excluirLivroPorId(int id) {
         //Verificar se o livro existe no banco de dados
         Optional<Livro> livroExcluir = livroRepository.findById(id);
 
@@ -48,7 +45,7 @@ public class LivroService {
         return false;
     }
 
-    public Livro atualizar(Livro novoLivro){
+    public Livro atualizar(Livro novoLivro) {
 
         Optional<Livro> livroAtual = livroRepository.findById(novoLivro.getId());
 
@@ -57,8 +54,19 @@ public class LivroService {
         }
 
         return null;
+    }
 
+    public List<Livro> findByAnoEdicaoLessThan(int anoEdicao) {
+        return livroRepository.findByAnoEdicaoLessThan(anoEdicao);
+    }
 
+    public List<Livro> findByAutorStartingWith(String autor) {
+        return livroRepository.findByAutorStartingWith(autor);
+    }
+
+    public List<Livro> listarPrecoDeLivro(double valorInicial, double valorFinal) {
+
+        return livroRepository.listarPrecoDeLivro(valorInicial,valorFinal);
     }
 
 }

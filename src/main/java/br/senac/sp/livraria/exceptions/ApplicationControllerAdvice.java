@@ -1,6 +1,5 @@
 package br.senac.sp.livraria.exceptions;
 
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -12,29 +11,27 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.HashMap;
 import java.util.Map;
 
-
-
 @RestControllerAdvice
 public class ApplicationControllerAdvice {
 
-
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<?> handleValidationExceptions (MethodArgumentNotValidException ex){    // nome padrão "handleValidationExceptions"
+    public ResponseEntity<?> handleValidationExceptions(MethodArgumentNotValidException ex) {
 
-        Map<String, String> errorJson = new HashMap<>(); // não pode ter chaves iguais
+        Map<String, String> errorJson = new HashMap<>();
 
-       for (ObjectError error : ex.getAllErrors()){
-           FieldError fieldError = (FieldError) error;
-           String campo = fieldError.getField();
-           System.out.println(campo + " - " + error.getDefaultMessage());
-           errorJson.put(campo, error.getDefaultMessage());
-       }
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorJson);   // como chamar o erro e médoto criado a cima
+
+        for (ObjectError error : ex.getAllErrors()) {
+            FieldError fieldError = (FieldError) error;
+            String campo = fieldError.getField();
+            errorJson.put(campo, error.getDefaultMessage());
+
+        }
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorJson);
     }
-    @ExceptionHandler(RuntimeException.class)
-    public ResponseEntity<?> teste (RuntimeException ex){
 
-        return ResponseEntity.ok("Erro de Execução!");
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<?> teste(RuntimeException ex) {
+        return ResponseEntity.ok("Erro na execução");
     }
 
 }

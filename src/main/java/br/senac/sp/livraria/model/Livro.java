@@ -5,7 +5,8 @@ import jakarta.validation.constraints.*;
 
 import java.time.LocalDate;
 
-// Mapeando a classe Livro com a tabela tbl_livro no banco de dados
+
+//Mapeando a classe Livro com a tabela tb_livro no banco de dados
 @Entity
 @Table(name = "tb_livro")
 public class Livro {
@@ -14,16 +15,20 @@ public class Livro {
        @GeneratedValue(strategy = GenerationType.IDENTITY)
        private Integer id;
 
-       @NotBlank(message = "O título do livro é obrigatório!")
+       @NotBlank(message = "O título livro é obrigatório! ")
        private String titulo;
 
        @NotBlank(message = "O nome do autor é obrigatório!")
-       @Size(min = 3, max = 20, message = "O campo autor deve ter no mínimo 3 caracteres e no máximo 20 caracteres.")
+       @Size(min = 3, max = 30, message = "O campo autor deve ter no mínimo 3 caracteres e no máximo 20 caracteres")
        private String autor;
 
        @ManyToOne
        @JoinColumn(name = "id_editora", nullable = false)
        private Editora editora;
+
+       @ManyToOne
+       @JoinColumn(name = "id_categoria", nullable = false)
+       private Categoria categoria;
 
        @Positive(message = "O preço do livro deve ser maior que zero!")
        private double preco;
@@ -32,7 +37,7 @@ public class Livro {
        private int anoEdicao;
 
        @Column(name = "data_lancamento")
-       @PastOrPresent(message = "A data de lançamento deve ser uma data no passado!")
+       @PastOrPresent(message = " A data de lançamento deve ser uma data no passado!")
        private LocalDate dataLancamento;
 
        public LocalDate getDataLancamento() {
@@ -73,6 +78,14 @@ public class Livro {
 
        public void setEditora(Editora editora) {
               this.editora = editora;
+       }
+
+       public Categoria getCategoria() {
+              return categoria;
+       }
+
+       public void setCategoria(Categoria categoria) {
+              this.categoria = categoria;
        }
 
        public double getPreco() {
