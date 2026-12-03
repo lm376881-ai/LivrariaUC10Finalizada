@@ -19,7 +19,7 @@ public class Livro {
        private String titulo;
 
        @NotBlank(message = "O nome do autor é obrigatório!")
-       @Size(min = 3, max = 30, message = "O campo autor deve ter no mínimo 3 caracteres e no máximo 20 caracteres")
+       @Size(min = 3, max = 35, message = "O campo autor deve ter no mínimo 3 caracteres e no máximo 35 caracteres")
        private String autor;
 
        @ManyToOne
